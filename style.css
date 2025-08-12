@@ -1,0 +1,319 @@
+/* ======= Đặt font và nền động cho toàn trang ======= */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+body {
+    margin:10px 10px 10px 10px ;
+        height : 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: rgb(0,44,94);
+        font-family: arial,sans-serif;
+        background: linear-gradient(45deg,#b94549,#24516b,#eed3e6);
+        background-size: 200% 200%;
+        animation: gradientMove 5s infinite ease-in-out;
+      }
+      @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+}
+
+/* ======= Header ======= */
+header {
+  background: linear-gradient(90deg, #1a73e8, #1558c0);
+  padding: 20px;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: left;
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;;
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.15);
+  
+}
+
+  
+header h1 {
+  font-size: 50px;
+  font-weight: 800;
+  margin: 20px;
+  text-align: center  ;
+  
+}
+
+/* ======= Navigation ======= */
+nav a {
+  color: #fff;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #ffea00;
+}
+
+/* ======= Filters ======= */
+.filters {
+   display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 100px; /* khoảng cách giữa input và select */
+  margin: 40px 0;
+  
+}
+
+.filters input,
+.filters select {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #4575ed;
+  min-width: 400px;
+}
+.product-title {
+  background: linear-gradient(135deg, #305d97, #8cc0f8); /* Xanh navy chuyển màu */
+  padding: 10px 20px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-width: auto;
+  margin: 10px auto; /* Căn giữa */
+}
+
+.product-title h1 {
+  color: #ffffff;
+  font-size: 26px;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+/* ======= Danh sách sản phẩm ======= */
+#product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* ======= Card sản phẩm ======= */
+.product-card {
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  
+}
+
+.product-card h3 {
+  font-size: 20px;
+  text-decoration: none;
+  padding: 10px 15px;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.product-card p {
+  padding: 0 15px;
+  color: #444;
+  margin: 0 0 10px;
+}
+
+.product-card button {
+  background-color: #1a73e8;
+  color: #fff;
+  border: none;
+  width: 90%;
+  margin: 10px auto 15px;
+  padding: 10px;
+  display: block;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.product-card button:hover {
+  background-color: #1558c0;
+}
+
+/* ======= Footer ======= */
+.footer {
+   background-color: #1558c0;
+  color: #ccc;
+  padding: 40px 0 10px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 220px;
+  margin-bottom: 20px;
+}
+
+.footer-column h3, .footer-column h4 {
+  color: #ffffff;
+  margin-bottom: 15px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li, .footer-column a {
+  color: #ccc;
+  font-size: 14px;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+.footer-column a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  border-top: 1px solid #444;
+  padding-top: 15px;
+  font-size: 13px;
+  color: #999;
+}
+
+.social-icons a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.social-icons a i {
+  margin-right: 8px;
+}
+
+.social-icons a:hover {
+  color: #fff;
+}
+
+
+/* ======= Bảng thông số kỹ thuật ======= */
+.specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+  font-family: "Poppins", sans-serif;
+}
+
+.specs-table th,
+.specs-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.specs-table th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+  width: 30%;
+}
+
+.specs-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ======= Nút đặt hàng ======= */
+.btn-order {
+  display: block;
+  margin: 30px auto 10px;
+  background-color: #1a73e8;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-order:hover {
+  background-color: #1558c0;
+}
+.banner-slider {
+    display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Hiển thị 2 banner trên mỗi hàng */
+  align-items: center;
+  width: 95%;
+  height: 50vh;
+   background-color: #cce0ff;
+  justify-content: center;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  position: relative;
+  border-radius: 12px;
+   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  animation: pulseBanner 4s ease-in-out infinite;
+  animation-direction: alternate; /* Chuyển động phóng to và thu nhỏ */
+  max-width: auto;
+  margin: 10px auto; /* Căn giữa */
+}
+
+@keyframes pulseBanner {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05); /* phóng to 5% */
+  }
+}
+
+.slides {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ảnh lấp đầy mà không méo */
+  object-position: center; /* căn giữa ảnh */
+  display: flex;
+  animation: slide 15s infinite;
+  transition: transform 0.5s ease;
+}
+
+.slides img {
+  width: 100%; /* ảnh lấp đầy chiều rộng khung */
+  height: 100%; /* ảnh lấp đầy chiều cao khung */
+
+  max-height: 100%; /* không vượt quá chiều cao banner */
+  max-width: 100%; /* không vượt quá chiều rộng banner */
+  
+}
+
+
+

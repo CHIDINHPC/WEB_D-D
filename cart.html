@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Giỏ hàng | D&D Laptop Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        margin: 0;
+height: 100vh;
+
+justify-content: center;
+align-items: center;
+color: rgb(0, 44, 94);
+font-family: Arial, sans-serif;
+background: linear-gradient(45deg, #00c9ff, #24516b, #a18cd1);
+background-size: 200% 200%;
+animation: gradientMove 6s infinite ease-in-out;
+      }
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+      
+      header {
+        background-color: #1a73e8;
+        padding: 20px;
+        color: #fff;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+      }
+      .container {
+        max-width: 800px;
+        margin: 30px auto;
+        padding: 20px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      .item {
+        border-bottom: 1px solid #ddd;
+        padding: 15px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .item:last-child {
+        border-bottom: none;
+      }
+      .item h3 {
+        margin: 0;
+        font-size: 18px;
+      }
+      .item p {
+        margin: 4px 0;
+      }
+      .total {
+        margin-top: 20px;
+        font-size: 20px;
+        font-weight: bold;
+        text-align: right;
+        color: #1a73e8;
+      }
+      .btn-order {
+        display: block;
+        margin: 30px auto 10px;
+        background-color: #1a73e8;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        font-size: 28px;
+      }
+      .btn-order:hover {
+        background-color: #1558c0;
+        
+      }
+      .empty {
+        text-align: center;
+        font-size: 18px;
+        color: #777;
+        margin-top: 30px;
+      }
+      nav .navbar a {
+        color: #fff;
+        margin-left: 20px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+      
+      .footer {
+   background-color: #1558c0;
+  color: #ccc;
+  padding: 40px 0 10px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 220px;
+  margin-bottom: 20px;
+}
+
+.footer-column h3, .footer-column h4 {
+  color: #ffffff;
+  margin-bottom: 15px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li, .footer-column a {
+  color: #ccc;
+  font-size: 14px;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+.footer-column a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  border-top: 1px solid #444;
+  padding-top: 15px;
+  font-size: 13px;
+  color: #999;
+}
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>🛒 Giỏ hàng của bạn</h1>
+      <nav class="navbar">
+        <a href="index.html">Trang chủ</a>
+      </nav>
+    </header>
+    <div class="container">
+      <div id="cart-items"></div>
+      <div class="total" id="total"></div>
+      <button class="btn-order" onclick="placeOrder()">Đặt hàng</button>
+    </div>
+     <footer class="footer">
+  <div class="footer-container">
+    <div class="footer-column">
+      <h3>D&D Laptop Store</h3>
+      <p>Chuyên cung cấp các dòng laptop gaming, văn phòng chính hãng.</p>
+    </div>
+    
+    <div class="footer-column">
+      <h4>Liên hệ</h4>
+      <ul>
+        <li>📍 01 Đường Bạch Đằng, TP.HCM</li>
+        <li>📞 0776567760</li>
+        <li>📧 contact@ddlaptop.vn</li>
+      </ul>
+    </div>
+    
+    <div class="footer-column">
+      <h4>Hỗ trợ</h4>
+      <ul>
+        <li><a href="baohanh.html">Chính sách bảo hành</a></li>
+    <li><a href="doitra.html">Chính sách đổi trả</a></li>
+    <li><a href="huongdan.html">Hướng dẫn mua hàng</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>Theo dõi chúng tôi</h4>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a><br>
+        <a href="#"><i class="fab fa-youtube"></i> YouTube</a><br>
+        <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 D&D Laptop Store | All rights reserved.
+  </div>
+</footer>
+
+    <script src="script.js"></script>
+    <script>
+      renderCart(); // Gọi hàm khi trang load
+    </script>
+    <script>
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const container = document.getElementById("cart-items");
+      const totalDisplay = document.getElementById("total");
+      let total = 0;
+
+      if (cart.length === 0) {
+        container.innerHTML =
+          "<p class='empty'>Giỏ hàng của bạn đang trống.</p>";
+        totalDisplay.innerHTML = "";
+        document.querySelector(".btn-order").style.display = "none";
+      } else {
+        cart.forEach((item) => {
+          container.innerHTML += `
+          <div class="item">
+            <div>
+              <h3>${item.name}</h3>
+              <p>Số lượng: ${item.qty}</p>
+              <p>Thành tiền: ${(item.qty * item.price).toLocaleString()} VND</p>
+            </div>
+          </div>
+        `;
+        });
+
+        total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        totalDisplay.innerHTML = `Tổng tiền: ${total.toLocaleString()} VND`;
+      }
+
+      function placeOrder() {
+  const user = localStorage.getItem("loggedInUser");
+  if (!user) {
+    alert("⚠️ Bạn cần đăng nhập trước khi đặt hàng.");
+    window.location.href = "login.html";
+    return;
+  }
+  if (cart.length === 0) {
+    alert("Giỏ hàng trống. Không thể đặt hàng.");
+    return;
+  }
+
+  const confirmOrder = confirm(
+    `Xác nhận đặt hàng với tổng tiền là ${total.toLocaleString()} VND?`
+  );
+
+  if (confirmOrder) {
+    // Lưu lịch sử đơn hàng
+    let lichSu = JSON.parse(localStorage.getItem("lichSuMuaHang")) || [];
+    let donHangMoi = {
+            ngay: new Date().toLocaleString(),
+      donHang: cart
+    };
+    lichSu.push(donHangMoi);
+    localStorage.setItem("lichSuMuaHang", JSON.stringify(lichSu));
+
+    alert(`✅ Đặt hàng thành công! Cảm ơn bạn, ${user}.`);
+    localStorage.removeItem("cart");
+    window.location.href = "order-history.html";
+  }
+}
+
+
+    </script>
+    </script>
+    
+  </body>
+</html>

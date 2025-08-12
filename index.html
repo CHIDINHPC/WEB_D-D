@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>D&D Laptop Store</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+        <link rel="stylesheet" href="style.css" />
+     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .admin-only { display: none; }
+        .customer-only { display: none; }
+        .staff-only { display: none; }
+        
+        .logged-in { display: none; }
+        .logged-out { display: block; }
+        
+        body.admin .admin-only,
+        body.customer .customer-only,
+        body.staff .staff-only,
+        body.logged-in .logged-in,
+        body.logged-out .logged-out {
+            display: block !important;
+        }
+        
+  
+        .admin-badge {
+            background-color: #7e22ce;
+            color: white;
+        }
+        
+        .staff-badge {
+            background-color: #1e40af;
+            color: white;
+        }
+        
+        .customer-badge {
+            background-color: #166534;
+            color: white;
+        }
+        .filters{
+          color:black ;
+        }
+        
+    </style>
+  </head>
+  <body class="logged-out">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-800 to-purple-900 text-white p-6 shadow-xl rounded-b-2xl">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6ba14409-489d-423c-9d8d-8bdba8818dd4.png" alt="D&D themed laptop store logo with dragon and dice imagery" class="rounded-full w-16 h-16 border-2 border-yellow-300 shadow-lg">
+                <h1 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-yellow-300 to-white">D&D Laptop store</h1>
+            </div>
+            
+            <nav class="flex items-center space-x-6 whitespace-nowrap">
+                <a href="index.html" class="hover:text-yellow-300 font-medium text-lg px-3 py-2 rounded-lg hover:bg-white/10 transition-all">Trang chủ</a>
+                <a  href="cart.html" class="hover:text-yellow-300 font-medium text-lg px-3 py-2 rounded-lg hover:bg-white/10 transition-all">Giỏ hàng</a>
+                
+                <a href="login.html" class="hover:text-yellow-300 font-medium text-lg px-3 py-2 rounded-lg hover:bg-white/10 transition-all">Đăng Nhập</a>
+                <a href="#" id="logoutBtn" class="hover:text-yellow-300 font-medium text-lg px-3 py-2 rounded-lg hover:bg-white/10 transition-all">Đăng xuất</a>
+              <a href="order-history.html" class="hover:text-yellow-300 font-medium text-lg px-3 py-2 rounded-lg hover:bg-white/10 transition-all">Lịch sử mua hàng</a>
+              
+
+      </nav>
+    </header>
+    <nav>
+      <div >
+        <div class="filters" >
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Tìm kiếm laptop..."
+        onkeyup="filterProducts()"
+      />
+      <select id="brandFilter" onchange="filterProducts()">
+        <option value="">Tất cả các hãng</option>
+        <option value="Dell">Dell</option>
+        <option value="MacBook">MacBook</option>
+        <option value="Asus">Asus</option>
+        <option value="Lenovo">Lenovo</option>
+        <option value="HP">HP</option>
+        <option value="Acer">Acer</option>
+        <option value="Microsoft">Microsoft</option>
+      </select>
+    </div>
+    </div>
+    </nav>
+
+    <!-- BANNER QUẢNG CÁO CHUYỂN ĐỘNG -->
+    <div class="banner-slider">
+      <div class="slides" style="text-align: center">
+        <img
+          src="https://cdn.tgdd.vn/Files/2021/03/01/1331441/untitled-1_800x450.png"
+          alt="Quảng cáo 1"
+                   />
+      </div>
+       <div class="slides" style="text-align: center">
+        <img
+          src="https://maytinhhaiphong.com/wp-content/uploads/2022/07/Laptop-cu-bao-hanh-12-thang.jpg"
+          alt="Quảng cáo 2"
+                   />
+      </div>
+      <div class="slides" style="text-align: center">
+        <img
+          src="https://phongvu.vn/cong-nghe/wp-content/uploads/2021/10/macbook-pro-14-inch-va-macbook-pro-16-inch.jpg"
+          alt="Quảng cáo 2"
+                   />
+      </div>
+      
+    </div>
+   
+  <nav class="product-title">
+  <h1>DANH SÁCH SẢN PHẨM</h1>
+</nav>
+    <section id="product-list"></section>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-column">
+      <h3>D&D Laptop Store</h3>
+      <p>Chuyên cung cấp các dòng laptop gaming, văn phòng chính hãng.</p>
+    </div>
+    
+    <div class="footer-column">
+      <h4>Liên hệ</h4>
+      <ul>
+        <li>📍 01 Đường Bạch Đằng, TP.HCM</li>
+        <li>📞 0776567760</li>
+        <li>📧 contact@ddlaptop.vn</li>
+      </ul>
+    </div>
+    
+    <div class="footer-column">
+      <h4>Hỗ trợ</h4>
+      <ul>
+        <li><a href="baohanh.html">Chính sách bảo hành</a></li>
+    <li><a href="doitra.html">Chính sách đổi trả</a></li>
+    <li><a href="huongdan.html">Hướng dẫn mua hàng</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+       <h4>Theo dõi chúng tôi</h4>
+  <div class="social-icons">
+    <a href=https://www.facebook.com/share/1CHmPwxy4c/?mibextid=wwXIfr target="_blank">
+      <i class="fab fa-facebook-f"></i> Facebook
+    </a><br>
+    <a href="https://www.youtube.com/@chidinhpc?si=7mGdeRgm8sDU1Ufy target="_blank">
+      <i class="fab fa-youtube"></i> YouTube
+    </a><br>
+    <a href=https://www.tiktok.com/@codecircuit3?_t=ZS-8yoQJEBmqGe&_r=1 target="_blank">
+      <i class="fab fa-tiktok"></i> TikTok
+    </a>
+  </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 D&D Laptop Store | All rights reserved.
+  </div>
+</footer>
+
+
+    <!-- Sản phẩm sẽ được hiển thị tại đây -->
+    <script src="script.js"></script>
+    <script>
+      const username = localStorage.getItem("loggedInUser");
+      if (username) {
+        const nav = document.querySelector("nav");
+        const nameTag = document.createElement("span");
+        nameTag.style.marginLeft = "40px";
+        nameTag.innerHTML = "👋 Xin chào, " + username;
+        nav.appendChild(nameTag);
+      }
+    </script>
+    <script>
+      // Khi trang tải, kiểm tra nếu đã đăng nhập thì hiển thị nút Đăng xuất
+      window.addEventListener("DOMContentLoaded", () => {
+        const logoutBtn = document.getElementById("logoutBtn");
+        const loginLink = document.getElementById("loginLink");
+
+        if (localStorage.getItem("loggedInUser")) {
+          logoutBtn.style.display = "inline-block";
+          if (loginLink) loginLink.style.display = "none";
+        }
+
+        // Sự kiện khi người dùng click Đăng xuất
+        logoutBtn.addEventListener("click", () => {
+          if (confirm("Bạn có chắc chắn muốn đăng xuất?")) {
+            localStorage.removeItem("loggedInUser"); // Xóa tài khoản
+            window.location.href = "index.html"; // Chuyển về trang chủ
+          }
+        });
+      });
+    </script>
+  
+     
+  </body>
+</html>

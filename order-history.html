@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lịch sử đơn hàng | D&D Laptop Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #e3f2fd, #90caf9);
+        color: #003366;
+      }
+
+      header {
+        background-color: #1a73e8;
+        padding: 20px;
+        color: #fff;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+      }
+
+      nav.navbar {
+        margin-top: 10px;
+      }
+
+      nav.navbar a {
+        color: white;
+        margin: 0 10px;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 30px auto;
+        background-color: #fff;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      li {
+        margin-bottom: 20px;
+      }
+
+      .don-hang {
+        background-color: #f0f8ff;
+        border-left: 5px solid #1a73e8;
+        padding: 15px;
+        border-radius: 6px;
+      }
+
+      .don-hang strong {
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      .don-hang ul {
+        padding-left: 20px;
+      }
+
+      .don-hang li {
+        margin-bottom: 5px;
+      }
+
+      .empty {
+        text-align: center;
+        font-size: 18px;
+        color: #777;
+      }
+
+      .footer {
+        background-color: #1558c0;
+        color: #ccc;
+        padding: 40px 0 10px;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      .footer-container {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      .footer-column {
+        flex: 1;
+        min-width: 220px;
+        margin-bottom: 20px;
+      }
+
+      .footer-column h3,
+      .footer-column h4 {
+        color: #ffffff;
+        margin-bottom: 15px;
+      }
+
+      .footer-column ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-column ul li,
+      .footer-column a {
+        color: #ccc;
+        font-size: 14px;
+        text-decoration: none;
+        margin-bottom: 10px;
+      }
+
+      .footer-column a:hover {
+        color: #fff;
+        text-decoration: underline;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        margin-top: 20px;
+        border-top: 1px solid #444;
+        padding-top: 15px;
+        font-size: 13px;
+        color: #999;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      🧾 Lịch sử đơn hàng
+      <nav class="navbar">
+        <a href="index.html">Trang chủ</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <h2>🕒 Danh sách đơn hàng của bạn</h2>
+      <ul id="danhSachLichSu">
+        <!-- Đơn hàng sẽ được render tại đây -->
+      </ul>
+    </div>
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3>D&D Laptop Store</h3>
+          <p>Chuyên cung cấp các dòng laptop gaming, văn phòng chính hãng.</p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Liên hệ</h4>
+          <ul>
+            <li>📍 01 Đường Bạch Đằng, TP.HCM</li>
+            <li>📞 0776567760</li>
+            <li>📧 contact@ddlaptop.vn</li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Hỗ trợ</h4>
+          <ul>
+            <li><a href="baohanh.html">Chính sách bảo hành</a></li>
+            <li><a href="doitra.html">Chính sách đổi trả</a></li>
+            <li><a href="huongdan.html">Hướng dẫn mua hàng</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Theo dõi chúng tôi</h4>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a><br />
+            <a href="#"><i class="fab fa-youtube"></i> YouTube</a><br />
+            <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 D&D Laptop Store | All rights reserved.
+      </div>
+    </footer>
+    <script>
+      function hienThiLichSu() {
+        const danhSachLichSu = document.getElementById("danhSachLichSu");
+        danhSachLichSu.innerHTML = "";
+
+        const lichSu = JSON.parse(
+          localStorage.getItem("lichSuMuaHang") || "[]"
+        );
+
+        if (lichSu.length === 0) {
+          danhSachLichSu.innerHTML =
+            "<p class='empty'>Không có lịch sử đơn hàng nào.</p>";
+          return;
+        }
+
+        lichSu.forEach((don, index) => {
+          const item = document.createElement("li");
+          item.classList.add("don-hang");
+          item.innerHTML = `
+          <strong>🧾 Đơn ${index + 1} - Ngày: ${don.ngay}</strong>
+          <ul>
+            ${don.donHang
+              .map(
+                (sp) => `
+              <li>${sp.name} - Số lượng: ${sp.qty} - Giá: ${(
+                  sp.price * sp.qty
+                ).toLocaleString()} VND</li>
+            `
+              )
+              .join("")}
+          </ul>
+        `;
+          danhSachLichSu.appendChild(item);
+        });
+      }
+
+      window.onload = hienThiLichSu;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi tiết sản phẩm</title>
+
+    <style>
+      body {
+        margin:  20px 20px 20px;
+        background: linear-gradient(45deg, #00c9ff, #24516b, #a18cd1);
+        color: rgb(0, 44, 94);
+        font-family: Arial, sans-serif;
+        background: linear-gradient(45deg, #00c9ff, #24516b, #a18cd1);
+        background-size: 200% 200%;
+        animation: gradientMove 6s infinite ease-in-out;
+        font-family: Arial, sans-serif;
+      }
+      @keyframes gradientMove {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      header {
+        background: linear-gradient(90deg, #1a73e8, #1558c0);
+        padding: 20px;
+        color: #fff;
+        display: flex;
+        justify-content: space-between;
+        align-items: left;
+        border-bottom-left-radius: 15px;
+        border-bottom-right-radius: 15px;
+        box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.15);
+      }
+header {
+        background: #1a73e8;
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    header h2 {
+        margin: 0;
+    }
+    nav a {
+        color: white;
+        text-decoration: none;
+        padding: 8px 15px;
+        border-radius: 6px;
+        margin-left: 10px;
+        background: rgba(255,255,255,0.2);
+        transition: background 0.2s ease;
+    }
+    nav a:hover {
+        background: rgba(255,255,255,0.35);
+    }
+    .product-detail-container {
+        display: flex;
+        gap: 30px;
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        max-width: auto;
+        margin: 20px auto;
+        flex-wrap: wrap;
+        
+    }
+    .product-detail-container img {
+        flex: 1;
+        max-width: 100%;
+        border-radius: 10px;
+        object-fit: cover;
+    }
+    .product-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        width: 95%;
+                    
+    }
+    .product-info h1 {
+        font-size: 30px;
+        margin-bottom: 20px;
+    }
+    .product-info table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    .product-info table td {
+       
+        border-bottom: 1px solid #eee;
+    }
+    .product-info table td:first-child {
+        font-weight: bold;
+      width: 95%;
+    }
+    .price {
+        font-size: 24px;
+        font-weight: bold;
+        color: #e63946;
+        margin: 20px 0;
+    }
+    .btn-order {
+        padding: 14px 20px;
+        background: linear-gradient(90deg, #06b6d4, #3b82f6);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        max-width: 200px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-order:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+        .product-info h1 {
+            font-size: 22px;
+        }
+        .product-info table td:first-child {
+            width: 150px;
+        }
+        .price {
+            font-size: 20px;
+        }
+        .btn-order {
+            width: 100%;
+            max-width: none;
+        }
+    
+      .footer {
+   background-color: #1558c0;
+  color: #ccc;
+  padding: 40px 0 10px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 220px;
+  margin-bottom: 20px;
+}
+
+.footer-column h3, .footer-column h4 {
+  color: #ffffff;
+  margin-bottom: 15px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li, .footer-column a {
+  color: #ccc;
+  font-size: 14px;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+.footer-column a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  border-top: 1px solid #444;
+  padding-top: 15px;
+  font-size: 13px;
+  color: #999;
+}
+    </style>
+  </head>
+  <body>
+    <header>
+      <h2
+        style="
+          font-size: 30px;
+          font-weight: bold;
+          color: white;
+          margin-bottom: 20px;
+          text-align: center;
+        "
+      >
+        Chi tiết sản phẩm
+      </h2>
+
+      <nav>
+        <a href="index.html" class="glow-button">Trang chủ</a>
+        <a href="cart.html" class="glow-button">Giỏ hàng</a>
+      </nav>
+    </header>
+
+    <main>
+      <div id="product-detail" class="product-detail-container"></div>
+    </main>
+
+    <footer class="footer">
+  <div class="footer-container">
+    <div class="footer-column">
+      <h3>D&D Laptop Store</h3>
+      <p>Chuyên cung cấp các dòng laptop gaming, văn phòng chính hãng.</p>
+    </div>
+    
+    <div class="footer-column">
+      <h4>Liên hệ</h4>
+      <ul>
+        <li>📍 01 Đường Bạch Đằng, TP.HCM</li>
+        <li>📞 0776567760</li>
+        <li>📧 contact@ddlaptop.vn</li>
+      </ul>
+    </div>
+    
+    <div class="footer-column">
+      <h4>Hỗ trợ</h4>
+      <ul>
+        <li><a href="baohanh.html">Chính sách bảo hành</a></li>
+    <li><a href="doitra.html">Chính sách đổi trả</a></li>
+    <li><a href="huongdan.html">Hướng dẫn mua hàng</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>Theo dõi chúng tôi</h4>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a><br>
+        <a href="#"><i class="fab fa-youtube"></i> YouTube</a><br>
+        <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 D&D Laptop Store | All rights reserved.
+  </div>
+</footer>
+
+    <script>
+      // Danh sách sản phẩm - giống trong script.js
+      const products = [
+        {
+          id: 1,
+          name: "Laptop Dell XPS 13",
+          brand: "Dell",
+          image:
+            "https://hanoilab.com/wp-content/uploads/2024/05/Dell-Xps-13-9340-Core-Ultra-7-1.jpg",
+          price: 28000000,
+          // Thông số kỹ thuật chi tiết
+          CPU: "Intel Core Ultra 7-135H (12 cores, Max Turbo 5.0GHz)",
+          GPU: "Intel Arc + Intel UHD Graphics",
+          RAM: "16GB",
+          RAMType: "LPDDR5 6400MHz",
+          RAMSlots: "Hàn trên main (không nâng cấp được)",
+          SSD: "512GB SSD PCIe Gen 4 (M.2 2280)",
+          screenSize: "13.4 inches",
+          screenTech: "Màn hình chống chói, InfinityEdge",
+          battery: "3 Cell 55Wh",
+          os: "Windows 11 Home 64-bit",
+          resolution: "1920 x 1200 pixels (WUXGA)",
+          ports: `2 x Thunderbolt 4 (USB-C)<br>
+           1 x USB-C to USB-A 3.0 adapter<br>
+           1 x Jack audio 3.5mm<br>
+           1 x microSD card slot`,
+        },
+        {
+          id: 2,
+          name: "MacBook Pro M2",
+          brand: "Apple",
+          image:
+            "https://tse3.mm.bing.net/th/id/OIP.ohmnPhkbtA_4dkwgbyhTUQHaEK?rs=1&pid=ImgDetMain&o=7&rm=3",
+          price: 36000000,
+
+          // Thông số kỹ thuật chi tiết
+          CPU: "Apple M2 (8-core CPU, 10-core GPU)",
+          GPU: "Apple M2 GPU tích hợp (10-core)",
+          RAM: "16GB",
+          RAMType: "LPDDR5",
+          RAMSlots: "Hàn trên main (không nâng cấp được)",
+          SSD: "512GB SSD",
+          screenSize: "13.3 inches",
+          screenTech: "Liquid Retina, True Tone, độ sáng 500 nits",
+          battery: "58.2Wh – Sạc nhanh 67W USB-C",
+          os: "macOS Sonoma",
+          resolution: "2560 x 1600 pixels (Retina Display)",
+          ports: `2 x Thunderbolt / USB 4 ports<br>
+         1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 3,
+          name: "Asus ROG Strix",
+          image:
+            "https://m.media-amazon.com/images/I/71kOH3in8TL._AC_UL800_QL65_.jpg",
+          brand: "Asus",
+          price: 42000000,
+          // Thông số kỹ thuật chi tiết
+          CPU: "Core Ultra 9-155H",
+          RAM: "32GB",
+          RAMType: "DDR5 4800MHz",
+          RAMSlots: "2 khe (hỗ trợ tối đa 64GB)",
+          SSD: "1TB",
+          GPU: "NVIDIA GeForce RTX 4060 8GB GDDR6",
+          screenSize: "15.6 inches",
+          screenTech: "IPS, 144Hz, 3ms, 100% sRGB",
+          battery: "4 Cell 90Wh",
+          os: "Windows 11 Home 64-bit",
+          resolution: "1920 x 1080 pixels (Full HD)",
+          ports: `1 x USB-C 3.2 Gen 2<br>
+           3 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0b<br>
+           1 x RJ-45 (Ethernet)<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 4,
+          name: "Dell Inspiron 15",
+          image:
+            "https://th.bing.com/th/id/R.55b24ab45d6001b498c9ca93874b242e?rik=vf6%2fZZ1KkGRyhw&pid=ImgRaw&r=0",
+          brand: "Dell",
+          price: 22000000,
+          // Thông số kỹ thuật chi tiết
+          CPU: "Core Ultra 5 225H",
+          RAM: "16GB",
+          SSD: "512GB",
+          // Thông số kỹ thuật chi tiết
+          RAMType: "LPDDR5 6400MHz",
+          RAMSlots: "Hàn trên main (không nâng cấp được)",
+          GPU: "Intel Iris Xe",
+          screenSize: "15.6 inches",
+          screenTech: "IPS, 60Hz",
+          battery: "3 Cell 42Wh",
+          os: "Windows 11 Home 64-bit",
+          resolution: "1920 x 1080 pixels (Full HD)",
+          ports: `1 x USB-C 3.2 Gen 2<br>
+           2 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0b<br>
+           1 x RJ-45 (Ethernet)<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 5,
+          name: "MacBook Air M1",
+          image:
+            "https://tse3.mm.bing.net/th/id/OIP.K1YlE01OGunkhkKH7vFXGQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3",
+          brand: "MacBook",
+          price: 26000000,
+          // Thông số kỹ thuật chi tiết
+          CPU: "Apple M1",
+          RAM: "8GB",
+          SSD: "256GB",
+          RAMType: "LPDDR4X",
+          RAMSlots: "Hàn trên main (không nâng cấp được)",
+          GPU: "Apple M1 GPU tích hợp (7-core hoặc 8-core)",
+          screenSize: "13.3 inches",
+          screenTech: "Retina, True Tone, độ sáng 400 nits",
+          battery: "49.9Wh – Sạc nhanh 30W USB-C",
+          os: "macOS Monterey",
+          resolution: "2560 x 1600 pixels (Retina Display)",
+          ports: `2 x Thunderbolt 3 (USB-C)<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 6,
+          name: "Thinkpad T14",
+          image: "https://laptopmedia.com/wp-content/uploads/2023/10/5-17.jpg",
+          brand: "Lenovo",
+          CPU: "Core Ultra 5 225H",
+          RAM: "32GB",
+          SSD: "512GB",
+          price: 18000000,
+          // Thông số kỹ thuật chi tiết
+          RAMType: "LPDDR5 6400MHz",
+          RAMSlots: "Hàn trên main (không nâng cấp được)",
+          GPU: "Intel Iris Xe",
+          screenSize: "14 inches",
+          screenTech: "IPS, 60Hz",
+          battery: "3 Cell 57Wh",
+          os: "Windows 11 Pro 64-bit",
+          resolution: "1920 x 1200 pixels (WUXGA)",
+          ports: `2 x USB-C 3.2 Gen 2<br>
+           2 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0b<br>
+           1 x RJ-45 (Ethernet)<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 7,
+          name: "ThinkPad P1 Gen 7 16 inch 2024 – Core Ultra 7-155H Ram 16GB SSD 512GB RTX 1000 Ada",
+          price: 35000000,
+          image:
+            "https://macstores.vn/wp-content/uploads/2024/07/thinkpad-p1-gen-7-4.jpg",
+          brand: "Lenovo",
+          CPU: "Core Ultra 7-155H",
+          RAM: "16GB",
+          SSD: "512GB",
+          // Thông số kỹ thuật chi tiết
+          RAMType: "LPDDR5 6400MHz",
+          RAMSlots: "Hàn trên main (không nâng cấp được)",
+          GPU: "NVIDIA RTX 1000 Ada",
+          screenSize: "16 inches",
+          screenTech: "IPS, 60Hz",
+          battery: "4 Cell 80Wh",
+          os: "Windows 11 Pro 64-bit",
+          resolution: "3840 x 2400 pixels (WQUXGA)",
+          ports: `2 x USB-C 3.2 Gen 2<br>
+           2 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0b<br>
+           1 x RJ-45 (Ethernet)<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 8,
+          name: "HP Spectre x360",
+          price: 33000000,
+          image:
+            "https://gamalaptop.vn/wp-content/uploads/2024/08/HP-Spectre-x360-14-2-in-1-Laptop-Ultra-7-155H-01.jpg",
+          brand: "HP",
+          CPU: "Core Ultra 7-155H",
+          RAM: "16GB",
+          SSD: "512GB",
+          // Thông số kỹ thuật chi tiết
+          RAMType: "LPDDR5 6400MHz",
+          RAMSlots: "Hàn trên main (không nâng cấp được)",
+          GPU: "Intel Iris Xe",
+          screenSize: "14 inches",
+          screenTech: "IPS, 60Hz",
+          battery: "3 Cell 66Wh",
+          os: "Windows 11 Home 64-bit",
+          resolution: "1920 x 1080 pixels (Full HD)",
+          ports: `2 x USB-C 3.2 Gen 2<br>
+           1 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0b<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 9,
+          name: "Acer Swift 3",
+          image:
+            "https://hanoicomputercdn.com/media/product/67715_laptop_acer_swift_3_sf314_44_7.png",
+          brand: "Acer",
+          CPU: "Core Ultra 5-135H",
+          RAM: "8GB",
+          SSD: "512GB",
+          price: 20000000,
+          // Thông số kỹ thuật chi tiết
+          RAMType: "LPDDR4X",
+          RAMSlots: "Hàn trên main (không nâng cấp được)",
+          GPU: "Intel Iris Xe",
+          screenSize: "14 inches",
+          screenTech: "IPS, 60Hz",
+          battery: "4 Cell 48Wh",
+          os: "Windows 11 Home 64-bit",
+          resolution: "1920 x 1080 pixels (Full HD)",
+          ports: `2 x USB-C 3.2 Gen 2<br>
+           1 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0b<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 10,
+          name: "Microsoft Surface Laptop 4",
+          image:
+            "https://photo2.tinhte.vn/data/attachment-files/2021/05/5466086_cover_surface_laptop4_AMD.jpg",
+          brand: "Microsoft",
+          CPU: "Core Ultra 7-135H",
+          RAM: "16GB",
+          SSD: "512GB",
+          price: 38000000,
+          // Thông số kỹ thuật chi tiết
+          RAMType: "LPDDR4X",
+          RAMSlots: "Hàn trên main (không nâng cấp được)",
+          GPU: "Intel Iris Xe",
+          screenSize: "13.5 inches",
+          screenTech: "PixelSense, 60Hz",
+          battery: "4 Cell 45Wh",
+          os: "Windows 11 Home 64-bit",
+          resolution: "2256 x 1504 pixels (3:2)",
+          ports: `1 x USB-C 3.2 Gen 2<br>
+           1 x USB-A 3.2 Gen 1<br>
+           1 x Surface Connect<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 11,
+          name: "MacBook Air M3 15",
+          RAM: "16GB",
+          SSD: "512GB",
+          CPU: "Apple M3",
+          price: 39000000,
+          image:
+            "https://www.hoxtonmacs.co.uk/cdn/shop/files/apple-macbook-air-15-inch-macbook-air-15-inch-m3-silver-2024-fair-46831949054268.jpg?v=1717598467",
+          brand: "MacBook",
+          // Thông số kỹ thuật chi tiết
+          GPU: "Apple M3 GPU tích hợp (10-core)",
+          screenSize: "15 inches",
+          screenTech: "Liquid Retina, True Tone, độ sáng 500 nits",
+          battery: "66.5Wh – Sạc nhanh 67W USB-C",
+          os: "macOS Sonoma",
+          resolution: "2880 x 1864 pixels (Retina Display)",
+          ports: `2 x Thunderbolt / USB 4 ports<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 12,
+          name: "MacBook Pro M3 Pro 14",
+          RAM: "32GB",
+          SSD: "1TB",
+          CPU: "Apple M3 Pro",
+          price: 68000000,
+          image: "https://laptopre.vn/upload/picture/picture-11699928537.jpg",
+          brand: "MacBook",
+          // Thông số kỹ thuật chi tiết
+          GPU: "Apple M3 Pro GPU tích hợp (16-core)",
+          screenSize: "14.2 inches",
+          screenTech: "Liquid Retina XDR, True Tone, độ sáng 1000 nits",
+          battery: "70Wh – Sạc nhanh 67W USB-C",
+          os: "macOS Sonoma",
+          resolution: "3024 x 1964 pixels (Retina Display)",
+          ports: `3 x Thunderbolt / USB 4 ports<br>
+           1 x HDMI 2.0<br>
+           1 x SDXC card slot<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 13,
+          name: "MacBook Pro M3 Max 16",
+          RAM: "64GB",
+          SSD: "2TB",
+          CPU: "Apple M3 Max",
+          price: 98000000,
+          image:
+            "https://macstores.vn/wp-content/uploads/2023/12/macbook-pro-16-inch-m3-max-2023-48gb-ram-1tb-ssd-2.jpg",
+          brand: "MacBook",
+          // Thông số kỹ thuật chi tiết
+          GPU: "Apple M3 Max GPU tích hợp (40-core)",
+          screenSize: "16.2 inches",
+          screenTech: "Liquid Retina XDR, True Tone, độ sáng 1000 nits",
+          battery: "100Wh – Sạc nhanh 140W USB-C",
+          os: "macOS Sonoma",
+          resolution: "3456 x 2234 pixels (Retina Display)",
+          ports: `3 x Thunderbolt / USB 4 ports<br>
+           1 x HDMI 2.0<br>
+           1 x SDXC card slot<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 14,
+          name: "Lenovo ThinkPad E14 Gen 4",
+          RAM: "16GB",
+          SSD: "512GB",
+          CPU: "Intel Core i7-1255U",
+          price: 23500000,
+          image:
+            "https://ez-touch.com/cdn/shop/files/e14-2_8bd5af19-2394-47d9-955d-463ca2d5d6bc.jpg?v=1700698226",
+          brand: "Lenovo",
+          // Thông số kỹ thuật chi tiết
+          GPU: "Intel Iris Xe Graphics",
+          screenSize: "14 inches",
+          screenTech: "IPS, độ sáng 300 nits",
+          battery: "57Wh – Sạc nhanh 65W USB-C",
+          os: "Windows 11 Pro",
+          resolution: "1920 x 1200 pixels",
+          ports: `2 x USB-C 3.2 Gen 2<br>
+           2 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 15,
+          name: "Lenovo Yoga Slim 7",
+          RAM: "16GB",
+          SSD: "1TB",
+          CPU: "AMD Ryzen 7 5800U",
+          price: 26500000,
+          image:
+            "https://tramanh.vn/wp-content/uploads/2024/06/lenovo-yoga-slim-7-carbon-13itl5-i7-82ev00awvn-2-min.jpg",
+          brand: "Lenovo",
+          // Thông số kỹ thuật chi tiết
+          GPU: "AMD Radeon Graphics",
+          screenSize: "14 inches",
+          screenTech: "IPS, độ sáng 400 nits",
+          battery: "60Wh – Sạc nhanh 65W USB-C",
+          os: "Windows 11 Pro",
+          resolution: "1920 x 1200 pixels",
+          ports: `2 x USB-C 3.2 Gen 2<br>
+           2 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 16,
+          name: "Lenovo Legion 5 Pro",
+          RAM: "32GB",
+          SSD: "1TB",
+          CPU: "AMD Ryzen 7 6800H",
+          price: 36000000,
+          image:
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQa1MyebNqxRqTUGGS-EqQyzeIG6mWH_eeWPw&s",
+          brand: "Lenovo",
+          // Thông số kỹ thuật chi tiết
+          GPU: "NVIDIA GeForce RTX 3060",
+          screenSize: "16 inches",
+          screenTech: "IPS, độ sáng 500 nits",
+          battery: "80Wh – Sạc nhanh 140W USB-C",
+          os: "Windows 11 Pro",
+          resolution: "2560 x 1600 pixels",
+          ports: `2 x USB-C 3.2 Gen 2<br>
+           2 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 17,
+          name: "Lenovo LOQ Gaming",
+          RAM: "16GB",
+          SSD: "512GB",
+          CPU: "Intel Core i5-13420H",
+          price: 19500000,
+          image:
+            "https://product.hstatic.net/200000837185/product/laptop_gaming_lenovo_loq_15ahp10_83jg0047vn__4__d012d677e8044d918cc40de8cb08c121_master.png",
+          brand: "Lenovo",
+          // Thông số kỹ thuật chi tiết
+          GPU: "NVIDIA GeForce RTX 4050",
+          screenSize: "15.6 inches",
+          screenTech: "IPS, độ sáng 300 nits",
+          battery: "45Wh – Sạc nhanh 135W USB-C",
+          os: "Windows 11 Home",
+          resolution: "1920 x 1080 pixels",
+          ports: `2 x USB-C 3.2 Gen 2<br>
+           2 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 18,
+          name: "HP Pavilion 14",
+          RAM: "8GB",
+          SSD: "512GB",
+          CPU: "Intel Core i5-1235U",
+          price: 16900000,
+          image:
+            "https://cdn.tgdd.vn/Products/Images/44/302204/hp-pavilion-14-dv2074tu-i5-7c0p3pa-thumb-600x600.jpg",
+          brand: "HP",
+          // Thông số kỹ thuật chi tiết
+          GPU: "Intel Iris Xe Graphics",
+          screenSize: "14 inches",
+          screenTech: "IPS, độ sáng 300 nits",
+          battery: "57Wh – Sạc nhanh 65W USB-C",
+          os: "Windows 11 Pro",
+          resolution: "1920 x 1200 pixels",
+          ports: `2 x USB-C 3.2 Gen 2<br>
+           2 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 19,
+          name: "HP Victus 15",
+          RAM: "16GB",
+          SSD: "512GB",
+          CPU: "Intel Core i5-12450H",
+          price: 20900000,
+          image:
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuO0_mdgBEFbpnaVTdWErk19_STFrgi3aJZw&s",
+          brand: "HP",
+          // Thông số kỹ thuật chi tiết
+          GPU: "NVIDIA GeForce GTX 1650",
+          screenSize: "15.6 inches",
+          screenTech: "IPS, độ sáng 250 nits",
+          battery: "52.5Wh – Sạc nhanh 150W USB-C",
+          os: "Windows 11 Home",
+          resolution: "1920 x 1080 pixels",
+          ports: `1 x USB-C 3.2 Gen 2<br>
+           2 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 20,
+          name: "HP Envy 16",
+          RAM: "32GB",
+          SSD: "1TB",
+          CPU: "Intel Core i9-13900H",
+          price: 46900000,
+          image:
+            "https://cdn.tgdd.vn/Products/Images/44/302980/hp-envy-16-h0205tx-i9-7c0t2pa-thumb-1-600x600.jpg",
+          brand: "HP",
+          // Thông số kỹ thuật chi tiết
+          GPU: "NVIDIA GeForce RTX 4060",
+          screenSize: "16 inches",
+          screenTech: "IPS, độ sáng 400 nits",
+          battery: "86Wh – Sạc nhanh 150W USB-C",
+          os: "Windows 11 Pro",
+          resolution: "2560 x 1600 pixels",
+          ports: `2 x USB-C 3.2 Gen 2<br>
+           2 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 21,
+          name: "HP Spectre x360",
+          RAM: "16GB",
+          SSD: "1TB",
+          CPU: "Intel Core i7-1355U",
+          price: 38900000,
+          image:
+            "https://i5.walmartimages.com/seo/Restored-HP-Spectre-x360-16-inch-UHD-Touch-Intel-i7-1360P-16GB-2TB-SSD-2-in-1-Laptop-Certified-Refurbished_521b5e75-58cf-43b0-9c78-fd77ccc2d972.8cabd8d6a8d5091b4988268bd34ab6e5.jpeg",
+          brand: "HP",
+          // Thông số kỹ thuật chi tiết
+          GPU: "Intel Iris Xe Graphics",
+          screenSize: "16 inches",
+          screenTech: "IPS, độ sáng 400 nits",
+          battery: "83Wh – Sạc nhanh 65W USB-C",
+          os: "Windows 11 Home",
+          resolution: "3840 x 2400 pixels (3K)",
+          ports: `2 x USB-C 3.2 Gen 2<br>
+           2 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 22,
+          name: "HP ProBook 450 G9",
+          RAM: "8GB",
+          SSD: "256GB",
+          CPU: "Intel Core i5-1235U",
+          price: 14500000,
+          image:
+            "https://laptopgiasi.vn/wp-content/uploads/2014/07/HP-Probook-450-G9-Gia-Si-Sieu-Re-Man-hinh-15.6-inch-Core-i5-1235U-The-he-12-Intel-Iris-Xe-Graphics-4.jpg",
+          brand: "HP",
+          // Thông số kỹ thuật chi tiết
+          GPU: "Intel Iris Xe Graphics",
+          screenSize: "15.6 inches",
+          screenTech: "IPS, độ sáng 250 nits",
+          battery: "51Wh – Sạc nhanh 65W USB-C",
+          os: "Windows 11 Pro",
+          resolution: "1920 x 1080 pixels",
+          ports: `1 x USB-C 3.2 Gen 2<br>
+           2 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 23,
+          name: "Dell Inspiron 15",
+          RAM: "8GB",
+          SSD: "512GB",
+          CPU: "Intel Core i5-1135G7",
+          price: 15500000,
+          image: "https://cdn.tgdd.vn/Products/Images/44/235542/5-600x600.jpg",
+          brand: "Dell",
+          // Thông số kỹ thuật chi tiết
+          GPU: "Intel Iris Xe Graphics",
+          screenSize: "15.6 inches",
+          screenTech: "IPS, độ sáng 250 nits",
+          battery: "51Wh – Sạc nhanh 65W USB-C",
+          os: "Windows 11 Pro",
+          resolution: "1920 x 1080 pixels",
+          ports: `1 x USB-C 3.2 Gen 2<br>
+           2 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 24,
+          name: "Dell Vostro 14",
+          RAM: "8GB",
+          SSD: "256GB",
+          CPU: "Intel Core i3-1115G4",
+          price: 11800000,
+          image:
+            "https://nguyencongpc.vn/media/product/17473-laptop-dell-vostro-3491-70225483-3.JPG",
+          brand: "Dell",
+          // Thông số kỹ thuật chi tiết
+          GPU: "Intel Iris Xe Graphics",
+          screenSize: "14 inches",
+          screenTech: "IPS, độ sáng 250 nits",
+          battery: "51Wh – Sạc nhanh 65W USB-C",
+          os: "Windows 11 Pro",
+          resolution: "1920 x 1080 pixels",
+          ports: `1 x USB-C 3.2 Gen 2<br>
+           2 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 25,
+          name: "Dell XPS 13",
+          RAM: "16GB",
+          SSD: "512GB",
+          CPU: "Intel Core Ultra 7-155H",
+          price: 42900000,
+          image:
+            "https://m.media-amazon.com/images/I/71vKBr0KH2L._UF894,1000_QL80_.jpg",
+          brand: "Dell",
+          // Thông số kỹ thuật chi tiết
+          GPU: "Intel Iris Xe Graphics",
+          screenSize: "13.4 inches",
+          screenTech: "IPS, độ sáng 500 nits",
+          battery: "52Wh – Sạc nhanh 65W USB-C",
+          os: "Windows 11 Pro",
+          resolution: "1920 x 1200 pixels",
+          ports: `2 x Thunderbolt 4 (USB-C)<br>
+           1 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 26,
+          name: "Dell Latitude 7430",
+          RAM: "16GB",
+          SSD: "512GB",
+          CPU: "Intel Core i7-1265U",
+          price: 32500000,
+          image:
+            "https://techcare.net.vn/image/dell-latitude-7430-13-2qk3jvu.jpg",
+          brand: "Dell",
+          // Thông số kỹ thuật chi tiết
+          GPU: "Intel Iris Xe Graphics",
+          screenSize: "13.3 inches",
+          screenTech: "IPS, độ sáng 400 nits",
+          battery: "51Wh – Sạc nhanh 65W USB-C",
+          os: "Windows 11 Pro",
+          resolution: "1920 x 1200 pixels",
+          ports: `2 x Thunderbolt 4 (USB-C)<br>
+           1 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 27,
+          name: "Dell G15 Gaming",
+          RAM: "32GB",
+          SSD: "1TB",
+          CPU: "Intel Core i9-13900HX",
+          price: 49900000,
+          image:
+            "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/g-series/g16-7630/pdp/laptop-g16-7630-intel-pdp-hero.psd?qlt=95&fit=constrain,1&hei=400&wid=570&fmt=png-alpha",
+          brand: "Dell",
+          // Thông số kỹ thuật chi tiết
+          GPU: "NVIDIA GeForce RTX 4070",
+          screenSize: "16 inches",
+          screenTech: "IPS, độ sáng 300 nits",
+          battery: "86Wh – Sạc nhanh 240W USB-C",
+          os: "Windows 11 Pro",
+          resolution: "2560 x 1600 pixels",
+          ports: `2 x USB-C 3.2 Gen 2<br>
+           1 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 28,
+          name: "Acer Aspire 5",
+          RAM: "8GB",
+          SSD: "512GB",
+          CPU: "Intel Core i5-1235U",
+          price: 14500000,
+          image:
+            "https://m.media-amazon.com/images/I/51hU4br1UPL._UF1000,1000_QL80_.jpg",
+          brand: "Acer",
+          // Thông số kỹ thuật chi tiết
+          GPU: "Intel Iris Xe Graphics",
+          screenSize: "15.6 inches",
+          screenTech: "IPS, độ sáng 300 nits",
+          battery: "48Wh – Sạc nhanh 65W USB-C",
+          os: "Windows 11 Pro",
+          resolution: "1920 x 1080 pixels",
+          ports: `1 x USB-C 3.2 Gen 2<br>
+           2 x USB-A 3.2 Gen 1<br>
+           1 x HDMI 2.0<br>
+           1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 29,
+          name: "Acer Swift X 14",
+          RAM: "16GB",
+          SSD: "1TB",
+          CPU: "AMD Ryzen 7 5800U",
+          price: 24900000,
+          image:
+            "https://m.media-amazon.com/images/I/71d5rAq4YaL._AC_SL1500_.jpg",
+          brand: "Acer",
+          // Thông số kỹ thuật chi tiết
+          GPU: "NVIDIA GeForce RTX 3050",
+          screenSize: "14 inches",
+          screenTech: "IPS, độ sáng 400 nits",
+          battery: "56Wh – Sạc nhanh 65W USB-C",
+          os: "Windows 11 Pro",
+          resolution: "1920 x 1200 pixels",
+          ports: `1 x USB-C 3.2 Gen 2<br>
+             2 x USB-A 3.2 Gen 1<br>
+             1 x HDMI 2.0<br>
+             1 x Jack tai nghe 3.5mm`,
+        },
+        {
+          id: 30,
+          name: "Acer Predator Helios 300",
+          RAM: "32GB",
+          SSD: "1TB",
+          CPU: "Intel Core i7-12700H",
+          price: 39900000,
+          image:
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7q7KyJrWI2iKiDV9_y_wPyAXjTf10udRPBw&s",
+          brand: "Acer",
+          // Thông số kỹ thuật chi tiết
+          GPU: "NVIDIA GeForce RTX 3060",
+          screenSize: "15.6 inches",
+          screenTech: "IPS, độ sáng 300 nits",
+          battery: "58Wh – Sạc nhanh 180W USB-C",
+          os: "Windows 11 Pro",
+          resolution: "1920 x 1080 pixels",
+          ports: `1 x USB-C 3.2 Gen 2<br>
+             2 x USB-A 3.2 Gen 1<br>
+             1 x HDMI 2.0<br>
+             1 x Jack tai nghe 3.5mm`,
+        },
+      ];
+
+      // Lấy ID từ URL
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get("id"));
+      // Tìm sản phẩm theo ID
+      const product = products.find((p) => p.id === id);
+
+      const detailContainer = document.getElementById("product-detail");
+
+      if (product) {
+        document.getElementById('product-detail').innerHTML = `
+    <img src="${product.image}" alt="${product.name}">
+    <div class="product-info">
+        <h1>${product.name}</h1>
+        <table>
+            <tr><td>Loại card đồ họa</td><td>${product.GPU || ""}</td></tr>
+            <tr><td>Dung lượng RAM</td><td>${product.RAM || ""}</td></tr>
+            <tr><td>Loại RAM</td><td>${product.RAMType || ""}</td></tr>
+            <tr><td>Số khe ram</td><td>${product.RAMSlots || ""}</td></tr>
+            <tr><td>Ổ cứng</td><td>${product.SSD || ""}</td></tr>
+            <tr><td>Kích thước màn hình</td><td>${product.screenSize || ""}</td></tr>
+            <tr><td>Công nghệ màn hình</td><td>${product.screenTech || ""}</td></tr>
+            <tr><td>Pin</td><td>${product.battery || ""}</td></tr>
+            <tr><td>Hệ điều hành</td><td>${product.os || ""}</td></tr>
+            <tr><td>Độ phân giải</td><td>${product.resolution || ""}</td></tr>
+            <tr><td>Loại CPU</td><td>${product.CPU || ""}</td></tr>
+            <tr><td>Cổng giao tiếp</td><td>${product.ports || ""}</td></tr>
+        </table>
+        <div class="price">Giá: ${product.price.toLocaleString()} VND</div>
+        <button class="btn-order" onclick="addToCart(${product.id})">🛒 Thêm vào giỏ hàng</button>
+    </div>`;
+      } else {
+        detailContainer.innerHTML = "Không tìm thấy sản phẩm!";
+      }
+
+      function addToCart(id) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let product = products.find((p) => p.id === id);
+        let existing = cart.find((item) => item.id === id);
+
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ ...product, qty: 1 });
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+        alert("Đã thêm vào giỏ hàng!");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Đăng ký</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+       margin:0;
+        height : 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: rgb(0,44,94);
+        font-family: arial,sans-serif;
+        background: linear-gradient(45deg,#b94549,#24516b,#eed3e6);
+        background-size: 200% 200%;
+        animation: gradientMove 5s infinite ease-in-out;
+      }
+      @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      .form-box {
+        font-size: 28px;
+        background: linear-gradient(45deg,#24516b,#eed3e6);;
+        padding: 30px;
+        max-width: 400px;
+        margin: auto;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      input {
+        width: 100%;
+        margin: 10px 0;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+      }
+      button {
+        width: 100%;
+        padding: 12px;
+        background: #1a73e8;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 16px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-box">
+      
+      <h2 style="text-align: center;">Đăng ký tài khoản</h2>
+      <input type="text" id="name" placeholder="Họ và tên" />
+      <input type="email" id="email" placeholder="Email" />
+      <input type="password" id="password" placeholder="Mật khẩu" />
+      <button onclick="register()">Đăng ký</button>
+       <p style="text-align: center">
+      Đã có tài khoản? <a href="login.html">Đăng nhập</a>
+      <br>
+      <a href="index.html">Trang chủ</a>
+       </p>
+    </div>
+   
+   
+        
+      
+    <script>
+      function register() {
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        if (!name || !email || !password) {
+          alert("Vui lòng điền đầy đủ thông tin.");
+          return;
+        }
+
+        const user = { name, email, password };
+        localStorage.setItem("user", JSON.stringify(user));
+        alert("Đăng ký thành công!");
+        window.location.href = "login.html";
+      }
+    </script>
+  </body>
+</html>
